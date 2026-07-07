@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "H₂O Run",
+  "version": "1.0.0",
+  "description": "A smart, weather-adaptive hydration tracker and reminder system that keeps you on top of your water intake.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://api.openweathermap.org/*"
+  ]
+}

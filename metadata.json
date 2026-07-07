@@ -1,0 +1,10 @@
+{
+  "name": "Remix: Smart Hydration Reminder",
+  "description": "An intelligent hydration tracking and reminder system tailored for professionals, featuring personalized calculations, real-time weather integration, and complete downloadable Manifest V3 Chrome Extension source code.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

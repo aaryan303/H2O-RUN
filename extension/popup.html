@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>H₂O Run</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light">
+  <div id="app" class="app-container">
+    
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="logo-area">
+        <img src="icon.png" alt="H₂O Run" class="logo-icon" style="width: 28px; height: 28px; object-fit: contain;">
+        <h1>H₂O Run</h1>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" title="Toggle Dark Mode">🌓</button>
+        <button id="edit-profile-btn" class="icon-btn hidden" title="Edit Profile">⚙️</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      
+      <!-- ONBOARDING SCREEN -->
+      <section id="onboarding-screen" class="screen">
+        <div class="welcome-text">
+          <h2>Welcome to H₂O Run</h2>
+          <p>Let's personalize your hydration goal based on your biology, work style, and local climate.</p>
+        </div>
+        <form id="onboarding-form">
+          <div class="form-group">
+            <label for="input-name">First Name</label>
+            <input type="text" id="input-name" required placeholder="Enter your name">
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="input-age">Age (years)</label>
+              <input type="number" id="input-age" required min="1" max="120" value="28">
+            </div>
+            <div class="form-group">
+              <label for="input-weight">Weight (kg)</label>
+              <input type="number" id="input-weight" required min="10" max="300" value="70">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="input-gender">Gender</label>
+            <select id="input-gender" required>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other / Prefer not to say</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="input-worktype">Work Environment</label>
+              <select id="input-worktype" required>
+                <option value="WFH">WFH (Home)</option>
+                <option value="Office" selected>Office (Desk)</option>
+                <option value="Field">Field (Active)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="input-activity">Activity Level</label>
+              <select id="input-activity" required>
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="input-wake">Wake Up Time</label>
+              <input type="time" id="input-wake" required value="07:00">
+            </div>
+            <div class="form-group">
+              <label for="input-sleep">Sleep Time</label>
+              <input type="time" id="input-sleep" required value="23:00">
+            </div>
+          </div>
+
+          <div class="form-group" style="background: rgba(16, 185, 129, 0.05); padding: 12px; border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.15);">
+            <label style="color: #10B981; font-weight: bold; margin-bottom: 4px; display: block;">📍 Auto-Detected Climate Location</label>
+            <div id="gps-status-info" style="font-size: 11px; color: #4B5563; line-height: 1.4;">
+              Coordinates and local weather will be automatically resolved via browser GPS signals upon starting your tracker.
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn">Start Hydrating Smart</button>
+        </form>
+      </section>
+
+      <!-- DASHBOARD SCREEN -->
+      <section id="dashboard-screen" class="screen hidden">
+        <div class="greeting-bar">
+          <p>Hello, <strong id="user-display-name">Alex</strong>! 🚀</p>
+          <span id="sound-toggle-btn" class="clickable-icon" title="Toggle Reminder Sounds">🔊 Sound On</span>
+        </div>
+
+        <!-- PROGRESS WHEEL -->
+        <div class="progress-box">
+          <div class="circular-progress">
+            <svg class="progress-ring" width="160" height="160">
+              <circle class="progress-ring-circle-bg" stroke="#E2E8F0" stroke-width="12" fill="transparent" r="70" cx="80" cy="80"/>
+              <circle id="progress-indicator" class="progress-ring-circle" stroke="#3B82F6" stroke-width="12" fill="transparent" r="70" cx="80" cy="80" stroke-dasharray="439.82" stroke-dashoffset="439.82"/>
+            </svg>
+            <div class="progress-text-center">
+              <span id="consumed-text" class="consumed-number">0</span>
+              <span class="unit-text">of <span id="goal-text">2.5</span>L</span>
+            </div>
+          </div>
+          <div id="percent-complete" class="percent-tag">0% Completed</div>
+        </div>
+
+        <!-- WEATHER BAR -->
+        <div class="weather-widget">
+          <div class="weather-main">
+            <span id="weather-icon" class="weather-icon">☀️</span>
+            <div class="weather-info">
+              <span id="weather-temp" class="weather-temp">24°C</span>
+              <span id="weather-desc" class="weather-desc">Sunny in Austin</span>
+            </div>
+          </div>
+          <div id="weather-adjustment" class="weather-adjustment positive">
+            Weather Normal (Target Base)
+          </div>
+        </div>
+
+        <!-- REMINDER STATS -->
+        <div class="reminder-status-card">
+          <div class="status-icon">🕒</div>
+          <div class="status-details">
+            <p class="status-label">Smart Hydration Reminders</p>
+            <p id="reminder-info" class="status-value">Every 90 min (10x daily)</p>
+          </div>
+        </div>
+
+        <!-- ACTIONS & QUICK ADD -->
+        <div class="quick-add-section">
+          <h3>Quick Log</h3>
+          <div class="quick-add-grid">
+            <button class="add-btn" data-amount="250">
+              <span class="add-icon">🥛</span>
+              <span class="add-label">+250 ml</span>
+              <span class="add-sub">Small glass</span>
+            </button>
+            <button class="add-btn" data-amount="500">
+              <span class="add-icon">🧴</span>
+              <span class="add-label">+500 ml</span>
+              <span class="add-sub">Standard bottle</span>
+            </button>
+          </div>
+          
+          <div class="custom-add-row">
+            <input type="number" id="custom-amount-input" min="10" max="2000" placeholder="Custom ml" class="custom-input">
+            <button id="custom-add-btn" class="sec-btn">+ Add</button>
+          </div>
+        </div>
+
+        <!-- CONTROLS -->
+        <div class="footer-controls">
+          <button id="reset-daily-btn" class="text-danger-btn">Reset Today</button>
+          <span class="divider">|</span>
+          <button id="simulate-notif-btn" class="text-action-btn">Test Alarm</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
